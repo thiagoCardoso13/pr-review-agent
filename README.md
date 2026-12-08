@@ -84,3 +84,7 @@ replayed offline with `--replay`.
 - Matching is by location: a comment on the right line for the wrong reason counts as a hit.
 - A precision "miss" can be a valid remark that was not the planted bug.
 - Large diffs are rejected rather than split.
+
+## Demo
+
+[A real review posted by the tool](https://github.com/thiagoCardoso13/pr-review-agent/pull/1) on a deliberately flawed change.
