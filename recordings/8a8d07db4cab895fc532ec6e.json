@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"users.py\", \"line\": 2, \"severity\": \"high\", \"message\": \"The query is vulnerable to SQL injection if the 'name' parameter is not properly sanitized or if the database driver does not handle the tuple correctly in this context. While parameterized, ensure the input is strictly validated as this pattern is a common vector for injection.\"}]}"
+}

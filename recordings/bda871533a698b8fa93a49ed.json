@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\"comments\": [{\"path\": \"pages.py\", \"line\": 7, \"severity\": \"medium\", \"message\": \"The function `first_page` calls `page` with `number=1`, but Python lists and sequences are 0-indexed. This will skip the first `size` elements and return the second page instead of the first.\"}]}\n```"
+}

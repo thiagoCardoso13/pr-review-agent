@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\"comments\": [{\"path\": \"greet.js\", \"line\": 3, \"severity\": \"high\", \"message\": \"Assigning untrusted input from location.search directly to innerHTML introduces a Cross-Site Scripting (XSS) vulnerability.\"}]}\n```"
+}

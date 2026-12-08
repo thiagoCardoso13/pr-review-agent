@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"stock.py\", \"line\": 4, \"severity\": \"high\", \"message\": \"Race condition: The stock quantity can be modified by another process between the SELECT and UPDATE, leading to incorrect inventory counts or negative stock.\"}]}"
+}

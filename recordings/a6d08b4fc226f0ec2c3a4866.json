@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\"comments\": [{\"path\": \"role.js\", \"line\": 2, \"severity\": \"high\", \"message\": \"Assignment operator '=' used instead of comparison operator '===' or '=='. This will always assign 'admin' to user.role and evaluate to true.\"}]}\n```"
+}

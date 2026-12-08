@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\n  \"comments\": [\n    {\n      \"path\": \"auth.py\",\n      \"line\": 2,\n      \"severity\": \"high\",\n      \"message\": \"The logic change allows any non-admin user to delete any post as long as their ID is not equal to the post author's ID. This means regular users can delete other users' posts, violating the authorization check.\"\n    }\n  ]\n}\n```"
+}

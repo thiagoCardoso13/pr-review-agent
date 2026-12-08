@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\"keep\": [0]}\n```"
+}

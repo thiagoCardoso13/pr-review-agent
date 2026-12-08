@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\"comments\": [{\"path\": \"invoice.py\", \"line\": 5, \"severity\": \"high\", \"message\": \"Using float for financial calculations can introduce rounding errors. Sum the Decimal values directly instead.\"}]}\n```"
+}

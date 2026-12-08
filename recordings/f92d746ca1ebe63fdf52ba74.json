@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\"comments\": [{\"path\": \"buttons.py\", \"line\": 4, \"severity\": \"high\", \"message\": \"Late binding closure bug: the lambda captures the loop variable 'name' by reference, so all generated functions will print the final value of 'names'.\"}]}\n```"
+}

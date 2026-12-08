@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"thumbs.py\", \"line\": 5, \"severity\": \"high\", \"message\": \"Command injection vulnerability: filename is passed directly to a shell command without sanitization.\"}]}"
+}

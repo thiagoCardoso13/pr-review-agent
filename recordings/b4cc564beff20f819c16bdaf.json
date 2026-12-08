@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"thumbs.py\", \"line\": 5, \"severity\": \"high\", \"message\": \"Use of shell=True with unsanitized input leads to shell injection vulnerabilities. Use a list of arguments instead of a string and set shell=False.\"}]}"
+}

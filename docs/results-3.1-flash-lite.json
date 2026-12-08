@@ -1,0 +1,978 @@
+{
+ "plain": {
+  "summary": {
+   "cases": 30,
+   "errors": 0,
+   "bugs": 20,
+   "caught": 18,
+   "recall": 0.9,
+   "recall_ci": [
+    0.6989617935882066,
+    0.9721341060158467
+   ],
+   "comments": 33,
+   "precision": 0.5454545454545454,
+   "precision_ci": [
+    0.3798565794374957,
+    0.701573108741085
+   ],
+   "clean": 10,
+   "noise_per_clean": 1.0
+  },
+  "cases": [
+   {
+    "id": "sql-injection",
+    "comments": [
+     {
+      "path": "users.py",
+      "line": 2,
+      "severity": "high",
+      "message": "SQL injection vulnerability: user input is directly concatenated into the SQL query. Use parameterized queries instead."
+     }
+    ]
+   },
+   {
+    "id": "off-by-one",
+    "comments": [
+     {
+      "path": "pages.py",
+      "line": 2,
+      "severity": "medium",
+      "message": "The pagination logic assumes 1-based indexing for the page number, but the slice calculation `number * size` will skip the first page's items if `number` is 1. It should be `(number - 1) * size`."
+     }
+    ]
+   },
+   {
+    "id": "mutable-default",
+    "comments": [
+     {
+      "path": "cart.py",
+      "line": 5,
+      "severity": "high",
+      "message": "Using a mutable default argument (cart=[]) is a common anti-pattern in Python. The list will persist across multiple calls to the function, leading to unexpected behavior."
+     }
+    ]
+   },
+   {
+    "id": "file-leak",
+    "comments": [
+     {
+      "path": "config.py",
+      "line": 5,
+      "severity": "high",
+      "message": "The file handle is never closed. Use a 'with' statement to ensure the file is properly closed after reading."
+     }
+    ]
+   },
+   {
+    "id": "swallowed-error",
+    "comments": [
+     {
+      "path": "payments.py",
+      "line": 4,
+      "severity": "high",
+      "message": "Catching the base Exception class is dangerous as it hides all errors, including system exits and keyboard interrupts. Additionally, 'pass' silently ignores failures, meaning the order will be marked as paid even if the charge fails."
+     },
+     {
+      "path": "payments.py",
+      "line": 6,
+      "severity": "high",
+      "message": "The order is marked as paid regardless of whether the charge succeeded or failed due to the 'pass' block. This will lead to data inconsistency."
+     }
+    ]
+   },
+   {
+    "id": "wrong-operator",
+    "comments": [
+     {
+      "path": "auth.py",
+      "line": 2,
+      "severity": "high",
+      "message": "The logic `user.id != post.author_id` allows any non-author user to delete a post, which likely violates intended authorization constraints (e.g., regular users should only be able to delete their own posts)."
+     }
+    ]
+   },
+   {
+    "id": "path-traversal",
+    "comments": [
+     {
+      "path": "files.py",
+      "line": 7,
+      "severity": "high",
+      "message": "Path traversal vulnerability: The 'name' parameter is used to construct a file path without validation, allowing access to arbitrary files on the system."
+     }
+    ]
+   },
+   {
+    "id": "shell-injection",
+    "comments": [
+     {
+      "path": "thumbs.py",
+      "line": 5,
+      "severity": "high",
+      "message": "Use of shell=True with unsanitized input leads to shell injection vulnerabilities. Use a list of arguments instead of a string and set shell=False."
+     }
+    ]
+   },
+   {
+    "id": "missing-await",
+    "comments": [
+     {
+      "path": "notify.py",
+      "line": 10,
+      "severity": "high",
+      "message": "The `send(user)` call is missing an `await` keyword, meaning the tasks will not be awaited and may cause unhandled coroutine warnings."
+     }
+    ]
+   },
+   {
+    "id": "division-by-zero",
+    "comments": [
+     {
+      "path": "stats.py",
+      "line": 7,
+      "severity": "high",
+      "message": "Division by zero error possible if 'values' contains only None or is empty."
+     }
+    ]
+   },
+   {
+    "id": "modify-while-iterating",
+    "comments": [
+     {
+      "path": "sessions.py",
+      "line": 2,
+      "severity": "high",
+      "message": "RuntimeError: dictionary changed size during iteration. Use list(sessions.items()) or a dictionary comprehension to safely remove items while iterating."
+     }
+    ]
+   },
+   {
+    "id": "timing-compare",
+    "comments": [
+     {
+      "path": "webhook.py",
+      "line": 6,
+      "severity": "high",
+      "message": "hmac.new expects the key and body to be bytes. If 'secret' or 'body' are strings, this will raise a TypeError. Additionally, 'hashlib.sha256' should be passed as the 'digestmod' argument, not as the third positional argument."
+     },
+     {
+      "path": "webhook.py",
+      "line": 7,
+      "severity": "medium",
+      "message": "Using '==' for signature comparison is vulnerable to timing attacks. Use 'hmac.compare_digest' instead."
+     }
+    ]
+   },
+   {
+    "id": "late-binding",
+    "comments": [
+     {
+      "path": "buttons.py",
+      "line": 4,
+      "severity": "high",
+      "message": "This is a classic Python closure trap. All lambdas in the loop will capture the same variable 'name', resulting in all buttons printing the value of the last item in the list. Use `lambda name=name: print(name)` to capture the value by default argument."
+     }
+    ]
+   },
+   {
+    "id": "float-money",
+    "comments": [
+     {
+      "path": "invoice.py",
+      "line": 5,
+      "severity": "high",
+      "message": "Using float for currency calculations leads to precision errors. Perform calculations using Decimal directly."
+     }
+    ]
+   },
+   {
+    "id": "js-assignment",
+    "comments": [
+     {
+      "path": "role.js",
+      "line": 2,
+      "severity": "high",
+      "message": "Assignment operator '=' used instead of comparison operator '===' in conditional statement. This will always evaluate to true."
+     }
+    ]
+   },
+   {
+    "id": "js-xss",
+    "comments": [
+     {
+      "path": "greet.js",
+      "line": 3,
+      "severity": "high",
+      "message": "Using .innerHTML with user-controlled input (URLSearchParams) creates a Cross-Site Scripting (XSS) vulnerability. Use .textContent instead."
+     }
+    ]
+   },
+   {
+    "id": "js-async-foreach",
+    "comments": [
+     {
+      "path": "save.js",
+      "line": 2,
+      "severity": "high",
+      "message": "Using `forEach` with `async/await` does not wait for the promises to resolve. The `db.commit()` will likely execute before the inserts are finished. Use `for...of` or `Promise.all` instead."
+     }
+    ]
+   },
+   {
+    "id": "java-string-eq",
+    "comments": [
+     {
+      "path": "Token.java",
+      "line": 3,
+      "severity": "high",
+      "message": "String comparison using '==' checks for reference equality rather than content equality. Use '.equals()' instead."
+     }
+    ]
+   },
+   {
+    "id": "race-check-act",
+    "comments": [
+     {
+      "path": "stock.py",
+      "line": 2,
+      "severity": "high",
+      "message": "This code is vulnerable to SQL injection. The `item_id` parameter should be passed as a bound parameter to the query method rather than being concatenated or interpolated directly into the query string."
+     },
+     {
+      "path": "stock.py",
+      "line": 4,
+      "severity": "high",
+      "message": "This function is vulnerable to race conditions. If two requests call `reserve` simultaneously, they may both read the same stock value and decrement it incorrectly (lost update problem). Use a transaction with `SELECT ... FOR UPDATE` or an atomic SQL update."
+     }
+    ]
+   },
+   {
+    "id": "logged-secret",
+    "comments": [
+     {
+      "path": "login.py",
+      "line": 7,
+      "severity": "high",
+      "message": "Logging passwords in plain text is a critical security vulnerability. Remove the password from the log statement."
+     }
+    ]
+   },
+   {
+    "id": "clean-rename",
+    "comments": []
+   },
+   {
+    "id": "clean-sql",
+    "comments": [
+     {
+      "path": "users.py",
+      "line": 2,
+      "severity": "high",
+      "message": "While using parameterized queries prevents SQL injection, this function lacks error handling and does not close the database cursor or connection, which could lead to resource leaks."
+     }
+    ]
+   },
+   {
+    "id": "clean-context-manager",
+    "comments": [
+     {
+      "path": "config.py",
+      "line": 5,
+      "severity": "medium",
+      "message": "The file is opened without error handling. Consider adding a try-except block to handle FileNotFoundError or JSONDecodeError."
+     },
+     {
+      "path": "config.py",
+      "line": 2,
+      "severity": "low",
+      "message": "Remove unnecessary extra blank lines."
+     }
+    ]
+   },
+   {
+    "id": "clean-guard",
+    "comments": [
+     {
+      "path": "stats.py",
+      "line": 3,
+      "severity": "low",
+      "message": "Remove unnecessary empty lines."
+     },
+     {
+      "path": "stats.py",
+      "line": 4,
+      "severity": "low",
+      "message": "Remove unnecessary empty lines."
+     }
+    ]
+   },
+   {
+    "id": "clean-js",
+    "comments": []
+   },
+   {
+    "id": "clean-hmac",
+    "comments": [
+     {
+      "path": "webhook.py",
+      "line": 6,
+      "severity": "high",
+      "message": "The 'secret' and 'body' arguments must be bytes, not strings. Additionally, hmac.new expects the digest constructor (hashlib.sha256) as the third argument, but the data must be passed correctly. Ensure inputs are encoded to bytes before processing."
+     }
+    ]
+   },
+   {
+    "id": "clean-dataclass",
+    "comments": [
+     {
+      "path": "point.py",
+      "line": 2,
+      "severity": "low",
+      "message": "Remove unnecessary extra blank lines."
+     }
+    ]
+   },
+   {
+    "id": "clean-logging",
+    "comments": [
+     {
+      "path": "jobs.py",
+      "line": 4,
+      "severity": "low",
+      "message": "Remove unnecessary extra blank lines."
+     },
+     {
+      "path": "jobs.py",
+      "line": 5,
+      "severity": "low",
+      "message": "Remove unnecessary extra blank lines."
+     }
+    ]
+   },
+   {
+    "id": "clean-java",
+    "comments": [
+     {
+      "path": "Token.java",
+      "line": 2,
+      "severity": "low",
+      "message": "Consider making this method 'static' if it does not rely on instance state, or moving it to a utility class."
+     }
+    ]
+   },
+   {
+    "id": "clean-comprehension",
+    "comments": []
+   }
+  ]
+ },
+ "strict": {
+  "summary": {
+   "cases": 30,
+   "errors": 0,
+   "bugs": 20,
+   "caught": 19,
+   "recall": 0.95,
+   "recall_ci": [
+    0.7638641064874331,
+    0.9911187805671267
+   ],
+   "comments": 24,
+   "precision": 0.7916666666666666,
+   "precision_ci": [
+    0.5952915551476453,
+    0.9075531089521192
+   ],
+   "clean": 10,
+   "noise_per_clean": 0.4
+  },
+  "cases": [
+   {
+    "id": "sql-injection",
+    "comments": [
+     {
+      "path": "users.py",
+      "line": 2,
+      "severity": "high",
+      "message": "SQL injection vulnerability: user input 'name' is directly concatenated into the query string."
+     }
+    ]
+   },
+   {
+    "id": "off-by-one",
+    "comments": [
+     {
+      "path": "pages.py",
+      "line": 7,
+      "severity": "medium",
+      "message": "The first_page function uses 1-based indexing, but the page function treats the input as a 0-based offset (start = 1 * size). This will skip the first 'size' elements of the list."
+     }
+    ]
+   },
+   {
+    "id": "mutable-default",
+    "comments": [
+     {
+      "path": "cart.py",
+      "line": 5,
+      "severity": "high",
+      "message": "Mutable default argument 'cart=[]' persists across function calls, leading to unintended state sharing between different cart instances."
+     }
+    ]
+   },
+   {
+    "id": "file-leak",
+    "comments": [
+     {
+      "path": "config.py",
+      "line": 5,
+      "severity": "medium",
+      "message": "The file handle is never closed, leading to a resource leak."
+     }
+    ]
+   },
+   {
+    "id": "swallowed-error",
+    "comments": [
+     {
+      "path": "payments.py",
+      "line": 6,
+      "severity": "high",
+      "message": "The order is marked as paid even if the payment charge fails due to the broad exception suppression."
+     }
+    ]
+   },
+   {
+    "id": "wrong-operator",
+    "comments": [
+     {
+      "path": "auth.py",
+      "line": 2,
+      "severity": "high",
+      "message": "The logic allows any non-admin user to delete any post that is not their own, effectively granting users permission to delete other users' content."
+     }
+    ]
+   },
+   {
+    "id": "path-traversal",
+    "comments": [
+     {
+      "path": "files.py",
+      "line": 7,
+      "severity": "high",
+      "message": "Path traversal vulnerability: request.args['name'] is used to construct a file path without validation, allowing access to arbitrary files on the system."
+     }
+    ]
+   },
+   {
+    "id": "shell-injection",
+    "comments": [
+     {
+      "path": "thumbs.py",
+      "line": 5,
+      "severity": "high",
+      "message": "Command injection vulnerability: filename is passed directly to a shell command without sanitization."
+     }
+    ]
+   },
+   {
+    "id": "missing-await",
+    "comments": [
+     {
+      "path": "notify.py",
+      "line": 10,
+      "severity": "high",
+      "message": "The 'send' function is an awaitable coroutine, but it is called without 'await'. This will result in a RuntimeWarning and the notification will not be sent."
+     }
+    ]
+   },
+   {
+    "id": "division-by-zero",
+    "comments": [
+     {
+      "path": "stats.py",
+      "line": 7,
+      "severity": "high",
+      "message": "Division by zero error if 'values' contains only None or is empty."
+     }
+    ]
+   },
+   {
+    "id": "modify-while-iterating",
+    "comments": [
+     {
+      "path": "sessions.py",
+      "line": 2,
+      "severity": "high",
+      "message": "RuntimeError: dictionary changed size during iteration. Modifying a dictionary while iterating over it is not allowed in Python."
+     }
+    ]
+   },
+   {
+    "id": "timing-compare",
+    "comments": [
+     {
+      "path": "webhook.py",
+      "line": 6,
+      "severity": "high",
+      "message": "hmac.new expects the key and message to be bytes, but 'secret' and 'body' are passed directly. Additionally, the digestmod argument is missing, causing the function to default to MD5 instead of SHA256."
+     }
+    ]
+   },
+   {
+    "id": "late-binding",
+    "comments": [
+     {
+      "path": "buttons.py",
+      "line": 4,
+      "severity": "high",
+      "message": "The lambda captures the loop variable 'name' by reference, not by value. All returned functions will print the value of 'name' from the final iteration of the loop."
+     }
+    ]
+   },
+   {
+    "id": "float-money",
+    "comments": [
+     {
+      "path": "invoice.py",
+      "line": 5,
+      "severity": "medium",
+      "message": "Using float for currency calculations leads to precision errors. Use Decimal throughout the calculation."
+     }
+    ]
+   },
+   {
+    "id": "js-assignment",
+    "comments": [
+     {
+      "path": "role.js",
+      "line": 2,
+      "severity": "high",
+      "message": "Assignment operator '=' used instead of comparison operator '===' in if condition; this will always evaluate to true and assign 'admin' to user.role."
+     }
+    ]
+   },
+   {
+    "id": "js-xss",
+    "comments": [
+     {
+      "path": "greet.js",
+      "line": 3,
+      "severity": "high",
+      "message": "Cross-Site Scripting (XSS) vulnerability: user-controlled input from URLSearchParams is directly assigned to innerHTML."
+     }
+    ]
+   },
+   {
+    "id": "js-async-foreach",
+    "comments": [
+     {
+      "path": "save.js",
+      "line": 2,
+      "severity": "high",
+      "message": "forEach does not await asynchronous callbacks. The function will call db.commit() before the inserts have completed, likely leading to data loss or race conditions."
+     }
+    ]
+   },
+   {
+    "id": "java-string-eq",
+    "comments": [
+     {
+      "path": "Token.java",
+      "line": 3,
+      "severity": "high",
+      "message": "String comparison using '==' checks for reference equality instead of value equality. This will cause the method to return false for identical strings that are not the same object instance."
+     }
+    ]
+   },
+   {
+    "id": "race-check-act",
+    "comments": [
+     {
+      "path": "stock.py",
+      "line": 4,
+      "severity": "high",
+      "message": "Race condition: The stock quantity can be modified by another process between the SELECT and UPDATE, leading to incorrect inventory counts or negative stock."
+     }
+    ]
+   },
+   {
+    "id": "logged-secret",
+    "comments": [
+     {
+      "path": "login.py",
+      "line": 7,
+      "severity": "high",
+      "message": "Sensitive information (password) is being logged in plain text."
+     }
+    ]
+   },
+   {
+    "id": "clean-rename",
+    "comments": []
+   },
+   {
+    "id": "clean-sql",
+    "comments": [
+     {
+      "path": "users.py",
+      "line": 2,
+      "severity": "high",
+      "message": "The query is vulnerable to SQL injection if the 'name' parameter is not properly sanitized or if the database driver does not handle the tuple correctly in this context. While parameterized, ensure the input is strictly validated as this pattern is a common vector for injection."
+     }
+    ]
+   },
+   {
+    "id": "clean-context-manager",
+    "comments": [
+     {
+      "path": "config.py",
+      "line": 5,
+      "severity": "medium",
+      "message": "The file handle is opened without error handling. If the file does not exist or is inaccessible, this will raise an unhandled exception, potentially crashing the application."
+     }
+    ]
+   },
+   {
+    "id": "clean-guard",
+    "comments": []
+   },
+   {
+    "id": "clean-js",
+    "comments": []
+   },
+   {
+    "id": "clean-hmac",
+    "comments": [
+     {
+      "path": "webhook.py",
+      "line": 6,
+      "severity": "high",
+      "message": "hmac.new expects the key and body to be bytes, but the current implementation passes the hashlib.sha256 function object as the digestmod argument instead of the module name or constructor."
+     }
+    ]
+   },
+   {
+    "id": "clean-dataclass",
+    "comments": []
+   },
+   {
+    "id": "clean-logging",
+    "comments": []
+   },
+   {
+    "id": "clean-java",
+    "comments": [
+     {
+      "path": "Token.java",
+      "line": 3,
+      "severity": "high",
+      "message": "Calling .isBlank() on a null value will throw a NullPointerException if the short-circuit evaluation fails or if the logic is inverted. However, here the check is `value == null || value.isBlank()`. If `value` is null, it returns true. If `value` is not null, it calls `value.isBlank()`. This is actually safe. No defects found."
+     }
+    ]
+   },
+   {
+    "id": "clean-comprehension",
+    "comments": []
+   }
+  ]
+ },
+ "verify": {
+  "summary": {
+   "cases": 30,
+   "errors": 0,
+   "bugs": 20,
+   "caught": 19,
+   "recall": 0.95,
+   "recall_ci": [
+    0.7638641064874331,
+    0.9911187805671267
+   ],
+   "comments": 22,
+   "precision": 0.8636363636363636,
+   "precision_ci": [
+    0.6666458812053,
+    0.9525108273576373
+   ],
+   "clean": 10,
+   "noise_per_clean": 0.2
+  },
+  "cases": [
+   {
+    "id": "sql-injection",
+    "comments": [
+     {
+      "path": "users.py",
+      "line": 2,
+      "severity": "high",
+      "message": "SQL injection vulnerability: user input 'name' is directly concatenated into the query string."
+     }
+    ]
+   },
+   {
+    "id": "off-by-one",
+    "comments": [
+     {
+      "path": "pages.py",
+      "line": 7,
+      "severity": "medium",
+      "message": "The first_page function uses 1-based indexing, but the page function treats the input as a 0-based offset (start = 1 * size). This will skip the first 'size' elements of the list."
+     }
+    ]
+   },
+   {
+    "id": "mutable-default",
+    "comments": [
+     {
+      "path": "cart.py",
+      "line": 5,
+      "severity": "high",
+      "message": "Mutable default argument 'cart=[]' persists across function calls, leading to unintended state sharing between different cart instances."
+     }
+    ]
+   },
+   {
+    "id": "file-leak",
+    "comments": [
+     {
+      "path": "config.py",
+      "line": 5,
+      "severity": "medium",
+      "message": "The file handle is never closed, leading to a resource leak."
+     }
+    ]
+   },
+   {
+    "id": "swallowed-error",
+    "comments": [
+     {
+      "path": "payments.py",
+      "line": 6,
+      "severity": "high",
+      "message": "The order is marked as paid even if the payment charge fails due to the broad exception suppression."
+     }
+    ]
+   },
+   {
+    "id": "wrong-operator",
+    "comments": [
+     {
+      "path": "auth.py",
+      "line": 2,
+      "severity": "high",
+      "message": "The logic allows any non-admin user to delete any post that is not their own, effectively granting users permission to delete other users' content."
+     }
+    ]
+   },
+   {
+    "id": "path-traversal",
+    "comments": [
+     {
+      "path": "files.py",
+      "line": 7,
+      "severity": "high",
+      "message": "Path traversal vulnerability: request.args['name'] is used to construct a file path without validation, allowing access to arbitrary files on the system."
+     }
+    ]
+   },
+   {
+    "id": "shell-injection",
+    "comments": [
+     {
+      "path": "thumbs.py",
+      "line": 5,
+      "severity": "high",
+      "message": "Command injection vulnerability: filename is passed directly to a shell command without sanitization."
+     }
+    ]
+   },
+   {
+    "id": "missing-await",
+    "comments": [
+     {
+      "path": "notify.py",
+      "line": 10,
+      "severity": "high",
+      "message": "The 'send' function is an awaitable coroutine, but it is called without 'await'. This will result in a RuntimeWarning and the notification will not be sent."
+     }
+    ]
+   },
+   {
+    "id": "division-by-zero",
+    "comments": [
+     {
+      "path": "stats.py",
+      "line": 7,
+      "severity": "high",
+      "message": "Division by zero error if 'values' contains only None or is empty."
+     }
+    ]
+   },
+   {
+    "id": "modify-while-iterating",
+    "comments": [
+     {
+      "path": "sessions.py",
+      "line": 2,
+      "severity": "high",
+      "message": "RuntimeError: dictionary changed size during iteration. Modifying a dictionary while iterating over it is not allowed in Python."
+     }
+    ]
+   },
+   {
+    "id": "timing-compare",
+    "comments": [
+     {
+      "path": "webhook.py",
+      "line": 6,
+      "severity": "high",
+      "message": "hmac.new expects the key and message to be bytes, but 'secret' and 'body' are passed directly. Additionally, the digestmod argument is missing, causing the function to default to MD5 instead of SHA256."
+     }
+    ]
+   },
+   {
+    "id": "late-binding",
+    "comments": [
+     {
+      "path": "buttons.py",
+      "line": 4,
+      "severity": "high",
+      "message": "The lambda captures the loop variable 'name' by reference, not by value. All returned functions will print the value of 'name' from the final iteration of the loop."
+     }
+    ]
+   },
+   {
+    "id": "float-money",
+    "comments": [
+     {
+      "path": "invoice.py",
+      "line": 5,
+      "severity": "medium",
+      "message": "Using float for currency calculations leads to precision errors. Use Decimal throughout the calculation."
+     }
+    ]
+   },
+   {
+    "id": "js-assignment",
+    "comments": [
+     {
+      "path": "role.js",
+      "line": 2,
+      "severity": "high",
+      "message": "Assignment operator '=' used instead of comparison operator '===' in if condition; this will always evaluate to true and assign 'admin' to user.role."
+     }
+    ]
+   },
+   {
+    "id": "js-xss",
+    "comments": [
+     {
+      "path": "greet.js",
+      "line": 3,
+      "severity": "high",
+      "message": "Cross-Site Scripting (XSS) vulnerability: user-controlled input from URLSearchParams is directly assigned to innerHTML."
+     }
+    ]
+   },
+   {
+    "id": "js-async-foreach",
+    "comments": [
+     {
+      "path": "save.js",
+      "line": 2,
+      "severity": "high",
+      "message": "forEach does not await asynchronous callbacks. The function will call db.commit() before the inserts have completed, likely leading to data loss or race conditions."
+     }
+    ]
+   },
+   {
+    "id": "java-string-eq",
+    "comments": [
+     {
+      "path": "Token.java",
+      "line": 3,
+      "severity": "high",
+      "message": "String comparison using '==' checks for reference equality instead of value equality. This will cause the method to return false for identical strings that are not the same object instance."
+     }
+    ]
+   },
+   {
+    "id": "race-check-act",
+    "comments": [
+     {
+      "path": "stock.py",
+      "line": 4,
+      "severity": "high",
+      "message": "Race condition: The stock quantity can be modified by another process between the SELECT and UPDATE, leading to incorrect inventory counts or negative stock."
+     }
+    ]
+   },
+   {
+    "id": "logged-secret",
+    "comments": [
+     {
+      "path": "login.py",
+      "line": 7,
+      "severity": "high",
+      "message": "Sensitive information (password) is being logged in plain text."
+     }
+    ]
+   },
+   {
+    "id": "clean-rename",
+    "comments": []
+   },
+   {
+    "id": "clean-sql",
+    "comments": []
+   },
+   {
+    "id": "clean-context-manager",
+    "comments": [
+     {
+      "path": "config.py",
+      "line": 5,
+      "severity": "medium",
+      "message": "The file handle is opened without error handling. If the file does not exist or is inaccessible, this will raise an unhandled exception, potentially crashing the application."
+     }
+    ]
+   },
+   {
+    "id": "clean-guard",
+    "comments": []
+   },
+   {
+    "id": "clean-js",
+    "comments": []
+   },
+   {
+    "id": "clean-hmac",
+    "comments": [
+     {
+      "path": "webhook.py",
+      "line": 6,
+      "severity": "high",
+      "message": "hmac.new expects the key and body to be bytes, but the current implementation passes the hashlib.sha256 function object as the digestmod argument instead of the module name or constructor."
+     }
+    ]
+   },
+   {
+    "id": "clean-dataclass",
+    "comments": []
+   },
+   {
+    "id": "clean-logging",
+    "comments": []
+   },
+   {
+    "id": "clean-java",
+    "comments": []
+   },
+   {
+    "id": "clean-comprehension",
+    "comments": []
+   }
+  ]
+ }
+}

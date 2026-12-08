@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"webhook.py\", \"line\": 6, \"severity\": \"high\", \"message\": \"The 'secret' and 'body' arguments must be bytes, not strings. Additionally, hmac.new expects the digest constructor (hashlib.sha256) as the third argument, but the data must be passed correctly. Ensure inputs are encoded to bytes before processing.\"}]}"
+}

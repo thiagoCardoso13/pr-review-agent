@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\"comments\": [{\"path\": \"buttons.py\", \"line\": 4, \"severity\": \"high\", \"message\": \"Loop variable 'name' is captured by reference in a lambda function. All lambdas in the list will use the value of 'name' from the last iteration. Use default arguments like 'lambda name=name: print(name)' to capture it correctly.\"}]}\n```"
+}

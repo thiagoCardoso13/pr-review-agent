@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"payments.py\", \"line\": 6, \"severity\": \"high\", \"message\": \"The order is marked as paid even if the payment charge fails due to the broad exception suppression.\"}]}"
+}

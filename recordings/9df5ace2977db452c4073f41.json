@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\"comments\": [{\"path\": \"webhook.py\", \"line\": 6, \"severity\": \"high\", \"message\": \"hmac.new requires the secret and body to be of type bytes or bytearray in Python 3. If 'secret' or 'body' is a string, this will raise a TypeError.\"}]}\n```"
+}

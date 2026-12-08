@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"config.py\", \"line\": 5, \"severity\": \"medium\", \"message\": \"The file handle is never closed, leading to a resource leak.\"}]}"
+}

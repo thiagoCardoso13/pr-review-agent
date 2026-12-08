@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"users.py\", \"line\": 2, \"severity\": \"high\", \"message\": \"SQL injection vulnerability: user input 'name' is directly concatenated into the query string.\"}]}"
+}

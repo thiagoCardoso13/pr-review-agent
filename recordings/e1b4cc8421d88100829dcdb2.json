@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"jobs.py\", \"line\": 4, \"severity\": \"low\", \"message\": \"Remove unnecessary extra blank lines.\"}, {\"path\": \"jobs.py\", \"line\": 5, \"severity\": \"low\", \"message\": \"Remove unnecessary extra blank lines.\"}]}"
+}

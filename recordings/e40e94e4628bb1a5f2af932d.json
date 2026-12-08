@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"Token.java\", \"line\": 2, \"severity\": \"low\", \"message\": \"Consider making this method 'static' if it does not rely on instance state, or moving it to a utility class.\"}]}"
+}

@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"payments.py\", \"line\": 5, \"severity\": \"high\", \"message\": \"Swallowing all exceptions during the payment charge and unconditionally setting `order.paid = True` allows unpaid orders to be marked as successfully paid if the charge fails.\"}]}"
+}

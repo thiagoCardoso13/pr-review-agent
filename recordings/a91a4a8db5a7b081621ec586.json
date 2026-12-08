@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"auth.py\", \"line\": 2, \"severity\": \"high\", \"message\": \"The logic `user.id != post.author_id` allows any non-author user to delete a post, which likely violates intended authorization constraints (e.g., regular users should only be able to delete their own posts).\"}]}"
+}

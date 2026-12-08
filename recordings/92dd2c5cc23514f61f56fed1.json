@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\"comments\": [{\"path\": \"webhook.py\", \"line\": 7, \"severity\": \"medium\", \"message\": \"Use hmac.compare_digest instead of standard equality operator to prevent timing attacks when comparing signatures.\"}]}\n```"
+}

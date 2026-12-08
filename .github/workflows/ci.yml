@@ -16,3 +16,9 @@ jobs:
       - run: pip install -e . pytest ruff
       - run: ruff check .
       - run: pytest -q
+      - name: Replay recorded answers, results must match
+        run: |
+          for m in 3.5-flash-lite 3.1-flash-lite; do
+            prreview eval --replay --model gemini-$m --out docs/results-$m.json
+          done
+          git diff --exit-code docs/

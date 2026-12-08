@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\"comments\": [{\"path\": \"auth.py\", \"line\": 2, \"severity\": \"high\", \"message\": \"The authorization logic allows any non-admin user to delete any post as long as they are not the author (i.e., users can delete other users' posts). This appears to be a logic flaw and a security vulnerability.\"}]}\n```"
+}

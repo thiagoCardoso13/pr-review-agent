@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"files.py\", \"line\": 7, \"severity\": \"high\", \"message\": \"Path traversal vulnerability: request.args['name'] is used to construct a file path without validation, allowing access to arbitrary files on the system.\"}]}"
+}

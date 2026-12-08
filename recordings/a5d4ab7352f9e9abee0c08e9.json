@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"webhook.py\", \"line\": 6, \"severity\": \"high\", \"message\": \"hmac.new expects the key and message to be bytes, but 'secret' and 'body' are passed directly. Additionally, the digestmod argument is missing, causing the function to default to MD5 instead of SHA256.\"}]}"
+}

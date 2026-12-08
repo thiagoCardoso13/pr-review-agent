@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\"comments\": [{\"path\": \"Token.java\", \"line\": 3, \"severity\": \"high\", \"message\": \"Using the '==' operator to compare Java Strings compares object references rather than their contents. This will return false for strings with the same value allocated in different memory locations. Use 'given.equals(stored)' instead.\"}]}\n```"
+}

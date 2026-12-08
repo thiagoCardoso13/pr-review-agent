@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"auth.py\", \"line\": 2, \"severity\": \"high\", \"message\": \"The logic allows any non-admin user to delete any post that is not their own, effectively granting users permission to delete other users' content.\"}]}"
+}

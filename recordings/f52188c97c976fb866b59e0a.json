@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\"comments\": [{\"path\": \"users.py\", \"line\": 2, \"severity\": \"high\", \"message\": \"SQL injection vulnerability: using f-strings to construct SQL queries allows malicious input to execute arbitrary SQL commands. Use parameterized queries instead.\"}]}\n```"
+}

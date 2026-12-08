@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"notify.py\", \"line\": 10, \"severity\": \"high\", \"message\": \"The 'send' function is an awaitable coroutine, but it is called without 'await'. This will result in a RuntimeWarning and the notification will not be sent.\"}]}"
+}

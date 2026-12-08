@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\n  \"comments\": [\n    {\n      \"path\": \"Token.java\",\n      \"line\": 3,\n      \"severity\": \"medium\",\n      \"message\": \"Potential NullPointerException: while `value == null` is checked first, `isBlank()` is a Java 11+ method. If `value` is not null but empty/whitespace, it works, but if this utility method belongs in `Token`, consider making it `static` since it does not use any instance state.\"\n    }\n  ]\n}\n```"
+}

@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\"comments\": [{\"path\": \"files.py\", \"line\": 7, \"severity\": \"high\", \"message\": \"Path traversal vulnerability: user-controlled input 'request.args['name']' is concatenated with the root directory without validation, allowing attackers to read arbitrary files using sequences like '../'.\"}]}\n```"
+}

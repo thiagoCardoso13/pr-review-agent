@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\n  \"comments\": [\n    {\n      \"path\": \"stats.py\",\n      \"line\": 7,\n      \"severity\": \"medium\",\n      \"message\": \"Division by zero will occur if the input list is empty or contains only None values.\"\n    }\n  ]\n}\n```"
+}

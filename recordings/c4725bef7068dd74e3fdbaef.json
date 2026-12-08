@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"invoice.py\", \"line\": 5, \"severity\": \"high\", \"message\": \"Using float for currency calculations leads to precision errors. Perform calculations using Decimal directly.\"}]}"
+}

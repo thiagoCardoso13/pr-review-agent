@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\n  \"comments\": [\n    {\n      \"path\": \"stock.py\",\n      \"line\": 2,\n      \"severity\": \"high\",\n      \"message\": \"Potential SQL injection vulnerability. Database query parameters should typically be passed as a tuple/sequence (e.g., `(item_id,)`), depending on the database library being used.\"\n    }\n  ]\n}\n```"
+}

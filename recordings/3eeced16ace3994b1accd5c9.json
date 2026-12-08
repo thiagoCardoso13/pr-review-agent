@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"webhook.py\", \"line\": 6, \"severity\": \"high\", \"message\": \"hmac.new expects the key and body to be bytes. If 'secret' or 'body' are strings, this will raise a TypeError. Additionally, 'hashlib.sha256' should be passed as the 'digestmod' argument, not as the third positional argument.\"}, {\"path\": \"webhook.py\", \"line\": 7, \"severity\": \"medium\", \"message\": \"Using '==' for signature comparison is vulnerable to timing attacks. Use 'hmac.compare_digest' instead.\"}]}"
+}

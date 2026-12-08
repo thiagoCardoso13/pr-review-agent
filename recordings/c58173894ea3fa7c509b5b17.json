@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"role.js\", \"line\": 2, \"severity\": \"high\", \"message\": \"Assignment operator '=' used instead of comparison operator '===' in conditional statement. This will always evaluate to true.\"}]}"
+}

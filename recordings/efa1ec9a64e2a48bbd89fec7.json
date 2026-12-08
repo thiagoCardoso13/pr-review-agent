@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\"comments\": [{\"path\": \"thumbs.py\", \"line\": 5, \"severity\": \"high\", \"message\": \"Using `shell=True` with `subprocess.run` and formatting untrusted input (`filename`) directly into the shell command creates a severe command injection vulnerability. Use a list of arguments without `shell=True` instead.\"}]}\n```"
+}

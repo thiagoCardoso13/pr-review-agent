@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"stock.py\", \"line\": 2, \"severity\": \"high\", \"message\": \"This code is vulnerable to SQL injection. The `item_id` parameter should be passed as a bound parameter to the query method rather than being concatenated or interpolated directly into the query string.\"}, {\"path\": \"stock.py\", \"line\": 2, \"severity\": \"medium\", \"message\": \"The code assumes `db.query` returns a single value directly. It likely returns a row object or list, which may cause a TypeError when performing arithmetic on line 3.\"}, {\"path\": \"stock.py\", \"line\": 4, \"severity\": \"high\", \"message\": \"This function is vulnerable to race conditions. If two requests call `reserve` simultaneously, they may both read the same stock value and decrement it incorrectly (lost update problem). Use a transaction with `SELECT ... FOR UPDATE` or an atomic SQL update.\"}]}"
+}

@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\"comments\": [{\"path\": \"save.js\", \"line\": 2, \"severity\": \"high\", \"message\": \"Array.prototype.forEach does not wait for async/await callbacks. The database inserts will execute concurrently and `db.commit()` on line 3 will run before the rows are actually inserted.\"}]}\n```"
+}

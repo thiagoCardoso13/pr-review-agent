@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"point.py\", \"line\": 2, \"severity\": \"low\", \"message\": \"Remove unnecessary extra blank lines.\"}]}"
+}

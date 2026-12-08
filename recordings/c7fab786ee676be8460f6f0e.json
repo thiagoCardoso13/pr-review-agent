@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\"comments\": [{\"path\": \"config.py\", \"line\": 5, \"severity\": \"medium\", \"message\": \"File handle is opened without using a context manager ('with' statement), which can lead to resource leaks if an exception occurs.\"}]}\n```"
+}

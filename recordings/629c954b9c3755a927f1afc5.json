@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\n  \"comments\": [\n    {\n      \"path\": \"pages.py\",\n      \"line\": 2,\n      \"severity\": \"medium\",\n      \"message\": \"Assuming 'number' is a 1-based page index (as suggested by 'first_page' passing 1), 'start = number * size' will skip the first page when number=1. It should likely be '(number - 1) * size'.\"\n    }\n  ]\n}\n```"
+}

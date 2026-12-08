@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"greet.js\", \"line\": 3, \"severity\": \"high\", \"message\": \"Cross-Site Scripting (XSS) vulnerability: user-controlled input from URLSearchParams is directly assigned to innerHTML.\"}]}"
+}

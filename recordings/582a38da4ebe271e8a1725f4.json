@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\"comments\": [{\"path\": \"login.py\", \"line\": 7, \"severity\": \"high\", \"message\": \"Logging raw passwords introduces a severe security risk (credential exposure in log files).\"}]}\n```"
+}

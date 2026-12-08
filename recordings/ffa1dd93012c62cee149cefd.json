@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\n  \"comments\": [\n    {\n      \"path\": \"thumbs.py\",\n      \"line\": 5,\n      \"severity\": \"high\",\n      \"message\": \"Using shell=True with unvalidated input (filename) allows arbitrary command injection.\"\n    }\n  ]\n}\n```"
+}

@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"stats.py\", \"line\": 7, \"severity\": \"high\", \"message\": \"Division by zero error possible if 'values' contains only None or is empty.\"}]}"
+}

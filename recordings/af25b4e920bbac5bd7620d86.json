@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"config.py\", \"line\": 5, \"severity\": \"high\", \"message\": \"The file handle is never closed. Use a 'with' statement to ensure the file is properly closed after reading.\"}]}"
+}

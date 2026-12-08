@@ -3,7 +3,28 @@
 An LLM reviewer for GitHub pull requests, with a benchmark that asks the question that matters:
 **how many of its comments are worth reading?**
 
-> Status: the tool and the benchmark are built and tested. Results from real model runs are not published yet.
+[![CI](https://github.com/thiagoCardoso13/pr-review-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/thiagoCardoso13/pr-review-agent/actions/workflows/ci.yml)
+
+## Results (real runs, 30 cases, free-tier models)
+
+| Model / strategy | Bugs caught | Precision | Comments per clean diff |
+|---|---|---|---|
+| gemini-3.5-flash-lite / plain | 17/20 | 77% | 0.20 |
+| gemini-3.5-flash-lite / strict | 18/20 | 82% | 0.20 |
+| gemini-3.5-flash-lite / verify | 18/20 | 86% | 0.10 |
+| gemini-3.1-flash-lite / plain | 18/20 | 55% | 1.00 |
+| gemini-3.1-flash-lite / strict | 19/20 | 79% | 0.40 |
+| gemini-3.1-flash-lite / verify | 19/20 | 86% | 0.20 |
+
+- **The prompt matters most on the noisier model:** asking only for real defects took
+  `3.1-flash-lite` from 1.0 to 0.4 comments per clean diff; the verify pass took it to 0.2.
+- **Plain prompting produces nitpicks** such as "remove unnecessary extra blank lines".
+- **Some false positives are confidently wrong**, for example a null pointer claimed on
+  `value == null || value.isBlank()`.
+- **The scorer is strict about location.** Some counted misses describe the right bug (a dictionary
+  changed during iteration) but point at the function's first line. The rule was not loosened after
+  seeing the results.
+- With 20 bugs the 95% intervals overlap widely (see `docs/results-*.json`). These are signals, not a ranking.
 
 ## Use it as a GitHub Action
 

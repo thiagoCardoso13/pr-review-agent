@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\"comments\": [{\"path\": \"notify.py\", \"line\": 10, \"severity\": \"high\", \"message\": \"The async function `send` is called without `await`, meaning it returns a coroutine object that is never executed.\"}]}\n```"
+}

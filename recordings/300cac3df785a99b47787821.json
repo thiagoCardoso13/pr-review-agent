@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "answer": "{\"comments\": [{\"path\": \"login.py\", \"line\": 7, \"severity\": \"high\", \"message\": \"Logging passwords in plain text is a critical security vulnerability. Remove the password from the log statement.\"}]}"
+}
