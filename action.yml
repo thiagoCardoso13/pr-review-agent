@@ -1,0 +1,28 @@
+name: LLM PR review
+description: Comment on a pull request with an LLM reviewer. It never approves or blocks.
+inputs:
+  github-token:
+    required: true
+    description: Token with pull-requests write permission
+  google-api-key:
+    required: true
+    description: Gemini API key (the free tier works)
+  strategy:
+    default: strict
+    description: plain, strict or verify
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: pip install --quiet "$GITHUB_ACTION_PATH"
+    - shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        GOOGLE_API_KEY: ${{ inputs.google-api-key }}
+        STRATEGY: ${{ inputs.strategy }}
+        REPO: ${{ github.repository }}
+        NUMBER: ${{ github.event.pull_request.number }}
+      run: prreview pr "$REPO" "$NUMBER" --strategy "$STRATEGY" --recordings "$RUNNER_TEMP/rec" --post

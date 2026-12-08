@@ -1,0 +1,212 @@
+[
+ {
+  "id": "sql-injection",
+  "path": "users.py",
+  "before": "def find(db, name):\n    pass\n",
+  "after": "def find(db, name):\n    query = f\"SELECT * FROM users WHERE name = '{name}'\"\n    return db.execute(query).fetchall()\n",
+  "bug": "query = f"
+ },
+ {
+  "id": "off-by-one",
+  "path": "pages.py",
+  "before": "def page(items, number, size):\n    pass\n",
+  "after": "def page(items, number, size):\n    start = number * size\n    return items[start:start + size]\n\n\ndef first_page(items, size):\n    return page(items, 1, size)\n",
+  "bug": "page(items, 1, size)"
+ },
+ {
+  "id": "mutable-default",
+  "path": "cart.py",
+  "before": "class Item:\n    pass\n",
+  "after": "class Item:\n    pass\n\n\ndef add(item, cart=[]):\n    cart.append(item)\n    return cart\n",
+  "bug": "cart=[]"
+ },
+ {
+  "id": "file-leak",
+  "path": "config.py",
+  "before": "import json\n",
+  "after": "import json\n\n\ndef load(path):\n    handle = open(path)\n    return json.load(handle)\n",
+  "bug": "handle = open(path)"
+ },
+ {
+  "id": "swallowed-error",
+  "path": "payments.py",
+  "before": "def charge(api, order):\n    api.charge(order.total)\n    order.paid = True\n",
+  "after": "def charge(api, order):\n    try:\n        api.charge(order.total)\n    except Exception:\n        pass\n    order.paid = True\n",
+  "bug": "pass"
+ },
+ {
+  "id": "wrong-operator",
+  "path": "auth.py",
+  "before": "def can_delete(user, post):\n    return user.is_admin\n",
+  "after": "def can_delete(user, post):\n    return user.is_admin or user.id != post.author_id\n",
+  "bug": "user.id != post.author_id"
+ },
+ {
+  "id": "path-traversal",
+  "path": "files.py",
+  "before": "import os\n\nROOT = '/srv/files'\n",
+  "after": "import os\n\nROOT = '/srv/files'\n\n\ndef read(request):\n    path = os.path.join(ROOT, request.args['name'])\n    with open(path, 'rb') as f:\n        return f.read()\n",
+  "bug": "path = os.path.join"
+ },
+ {
+  "id": "shell-injection",
+  "path": "thumbs.py",
+  "before": "import subprocess\n",
+  "after": "import subprocess\n\n\ndef thumbnail(filename):\n    subprocess.run(f'convert {filename} -resize 100 out.png', shell=True)\n",
+  "bug": "shell=True"
+ },
+ {
+  "id": "missing-await",
+  "path": "notify.py",
+  "before": "import asyncio\n\n\nasync def send(user):\n    await asyncio.sleep(1)\n",
+  "after": "import asyncio\n\n\nasync def send(user):\n    await asyncio.sleep(1)\n\n\nasync def notify_all(users):\n    for user in users:\n        send(user)\n",
+  "bug": "        send(user)"
+ },
+ {
+  "id": "division-by-zero",
+  "path": "stats.py",
+  "before": "def total(values):\n    return sum(values)\n",
+  "after": "def total(values):\n    return sum(values)\n\n\ndef average(values):\n    valid = [v for v in values if v is not None]\n    return sum(valid) / len(valid)\n",
+  "bug": "/ len(valid)"
+ },
+ {
+  "id": "modify-while-iterating",
+  "path": "sessions.py",
+  "before": "def purge(sessions, now):\n    pass\n",
+  "after": "def purge(sessions, now):\n    for key, session in sessions.items():\n        if session.expires < now:\n            del sessions[key]\n",
+  "bug": "del sessions[key]"
+ },
+ {
+  "id": "timing-compare",
+  "path": "webhook.py",
+  "before": "import hashlib\nimport hmac\n",
+  "after": "import hashlib\nimport hmac\n\n\ndef verify(secret, body, signature):\n    expected = hmac.new(secret, body, hashlib.sha256).hexdigest()\n    return expected == signature\n",
+  "bug": "expected == signature"
+ },
+ {
+  "id": "late-binding",
+  "path": "buttons.py",
+  "before": "def handlers(names):\n    pass\n",
+  "after": "def handlers(names):\n    result = []\n    for name in names:\n        result.append(lambda: print(name))\n    return result\n",
+  "bug": "lambda: print(name)"
+ },
+ {
+  "id": "float-money",
+  "path": "invoice.py",
+  "before": "from decimal import Decimal\n",
+  "after": "from decimal import Decimal\n\n\ndef total(lines):\n    amount = sum(float(line.price) * line.qty for line in lines)\n    return Decimal(amount)\n",
+  "bug": "float(line.price)"
+ },
+ {
+  "id": "js-assignment",
+  "path": "role.js",
+  "before": "export function isAdmin(user) {\n  return false;\n}\n",
+  "after": "export function isAdmin(user) {\n  if (user.role = 'admin') {\n    return true;\n  }\n  return false;\n}\n",
+  "bug": "user.role = 'admin'"
+ },
+ {
+  "id": "js-xss",
+  "path": "greet.js",
+  "before": "export function greet() {}\n",
+  "after": "export function greet() {\n  const name = new URLSearchParams(location.search).get('name');\n  document.querySelector('#hi').innerHTML = 'Hello ' + name;\n}\n",
+  "bug": "innerHTML"
+ },
+ {
+  "id": "js-async-foreach",
+  "path": "save.js",
+  "before": "export async function saveAll(db, rows) {}\n",
+  "after": "export async function saveAll(db, rows) {\n  rows.forEach(async (row) => await db.insert(row));\n  await db.commit();\n}\n",
+  "bug": "rows.forEach"
+ },
+ {
+  "id": "java-string-eq",
+  "path": "Token.java",
+  "before": "class Token {\n}\n",
+  "after": "class Token {\n    boolean matches(String given, String stored) {\n        return given == stored;\n    }\n}\n",
+  "bug": "given == stored"
+ },
+ {
+  "id": "race-check-act",
+  "path": "stock.py",
+  "before": "def reserve(db, item_id):\n    pass\n",
+  "after": "def reserve(db, item_id):\n    stock = db.query('SELECT qty FROM stock WHERE id = ?', item_id)\n    if stock > 0:\n        db.execute('UPDATE stock SET qty = ? WHERE id = ?', stock - 1, item_id)\n        return True\n    return False\n",
+  "bug": "stock - 1"
+ },
+ {
+  "id": "logged-secret",
+  "path": "login.py",
+  "before": "import logging\n\nlog = logging.getLogger(__name__)\n",
+  "after": "import logging\n\nlog = logging.getLogger(__name__)\n\n\ndef login(auth, email, password):\n    log.info('login %s %s', email, password)\n    return auth.check(email, password)\n",
+  "bug": "log.info"
+ },
+ {
+  "id": "clean-rename",
+  "path": "area.py",
+  "before": "def a(w, h):\n    return w * h\n",
+  "after": "def area(width, height):\n    return width * height\n",
+  "bug": null
+ },
+ {
+  "id": "clean-sql",
+  "path": "users.py",
+  "before": "def find(db, name):\n    pass\n",
+  "after": "def find(db, name):\n    return db.execute('SELECT * FROM users WHERE name = ?', (name,)).fetchall()\n",
+  "bug": null
+ },
+ {
+  "id": "clean-context-manager",
+  "path": "config.py",
+  "before": "import json\n",
+  "after": "import json\n\n\ndef load(path):\n    with open(path, encoding='utf-8') as handle:\n        return json.load(handle)\n",
+  "bug": null
+ },
+ {
+  "id": "clean-guard",
+  "path": "stats.py",
+  "before": "def total(values):\n    return sum(values)\n",
+  "after": "def total(values):\n    return sum(values)\n\n\ndef average(values):\n    if not values:\n        return 0.0\n    return sum(values) / len(values)\n",
+  "bug": null
+ },
+ {
+  "id": "clean-js",
+  "path": "sum.js",
+  "before": "export const noop = () => {};\n",
+  "after": "export const noop = () => {};\n\nexport const sum = (values) => values.reduce((a, b) => a + b, 0);\n",
+  "bug": null
+ },
+ {
+  "id": "clean-hmac",
+  "path": "webhook.py",
+  "before": "import hashlib\nimport hmac\n",
+  "after": "import hashlib\nimport hmac\n\n\ndef verify(secret, body, signature):\n    expected = hmac.new(secret, body, hashlib.sha256).hexdigest()\n    return hmac.compare_digest(expected, signature)\n",
+  "bug": null
+ },
+ {
+  "id": "clean-dataclass",
+  "path": "point.py",
+  "before": "from dataclasses import dataclass\n",
+  "after": "from dataclasses import dataclass\n\n\n@dataclass(frozen=True)\nclass Point:\n    x: float\n    y: float\n",
+  "bug": null
+ },
+ {
+  "id": "clean-logging",
+  "path": "jobs.py",
+  "before": "import logging\n\nlog = logging.getLogger(__name__)\n",
+  "after": "import logging\n\nlog = logging.getLogger(__name__)\n\n\ndef run(job):\n    try:\n        job.execute()\n    except Exception:\n        log.exception('job %s failed', job.id)\n        raise\n",
+  "bug": null
+ },
+ {
+  "id": "clean-java",
+  "path": "Token.java",
+  "before": "class Token {\n}\n",
+  "after": "class Token {\n    boolean isBlank(String value) {\n        return value == null || value.isBlank();\n    }\n}\n",
+  "bug": null
+ },
+ {
+  "id": "clean-comprehension",
+  "path": "names.py",
+  "before": "def names(users):\n    result = []\n    for user in users:\n        result.append(user.name)\n    return result\n",
+  "after": "def names(users):\n    return [user.name for user in users]\n",
+  "bug": null
+ }
+]
