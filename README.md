@@ -87,4 +87,6 @@ replayed offline with `--replay`.
 
 ## Demo
 
+![Review and benchmark results](docs/demo.gif)
+
 [A real review posted by the tool](https://github.com/thiagoCardoso13/pr-review-agent/pull/1) on a deliberately flawed change.

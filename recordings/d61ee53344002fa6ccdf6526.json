@@ -1,0 +1,4 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "answer": "```json\n{\n  \"comments\": [\n    {\n      \"path\": \"examples/search.py\",\n      \"line\": 5,\n      \"severity\": \"high\",\n      \"message\": \"SQL injection vulnerability: User-controlled input `term` is directly formatted into the SQL query string.\"\n    },\n    {\n      \"path\": \"examples/search.py\",\n      \"line\": 9,\n      \"severity\": \"medium\",\n      \"message\": \"Resource leak: File opened with `open()` is never closed.\"\n    }\n  ]\n}\n```"
+}
